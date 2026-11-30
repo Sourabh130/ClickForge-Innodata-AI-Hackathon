@@ -1,0 +1,23 @@
+{
+  "task_id": "click-envvar-prefix-precedence",
+  "difficulty": "medium",
+  "category": "feature",
+  "subsystem": "Context & Config Precedence",
+  "tags": ["click", "context", "environment", "precedence"],
+  "feature_test_filename": "test_feature_click_envvar_prefix_precedence.py",
+  "fail_to_pass": [
+    "tests/test_feature_click_envvar_prefix_precedence.py::test_prefixed_envvar_resolved",
+    "tests/test_feature_click_envvar_prefix_precedence.py::test_cli_overrides_prefixed_envvar",
+    "tests/test_feature_click_envvar_prefix_precedence.py::test_explicit_envvar_overrides_prefixed",
+    "tests/test_feature_click_envvar_prefix_precedence.py::test_prefixed_envvar_overrides_default_map",
+    "tests/test_feature_click_envvar_prefix_precedence.py::test_prefixed_envvar_overrides_default",
+    "tests/test_feature_click_envvar_prefix_precedence.py::test_parameter_source_is_environment"
+  ],
+  "pass_to_pass": [
+    "tests/test_context.py",
+    "tests/test_basic.py",
+    "tests/test_options.py",
+    "tests/test_commands.py",
+    "tests/test_defaults.py"
+  ]
+}

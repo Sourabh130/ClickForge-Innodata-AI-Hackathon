@@ -1,0 +1,26 @@
+{
+  "repo_url": "https://github.com/pallets/click",
+  "repo_name": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "release_tag": "8.5.1",
+  "python_version": "3.11",
+  "license": "BSD-3-Clause",
+  "baseline_stats": {
+    "passed": 2350,
+    "skipped": 108,
+    "xfailed": 1,
+    "failed": 0
+  },
+  "core_regression_test_files": [
+    "tests/test_basic.py",
+    "tests/test_commands.py",
+    "tests/test_arguments.py",
+    "tests/test_options.py",
+    "tests/test_formatting.py",
+    "tests/test_context.py",
+    "tests/test_parser.py",
+    "tests/test_types/test_ParamType.py",
+    "tests/test_types/test_Choice.py",
+    "tests/test_types/test_IntRange.py"
+  ]
+}

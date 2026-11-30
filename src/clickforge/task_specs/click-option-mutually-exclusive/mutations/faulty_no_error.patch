@@ -1,0 +1,59 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7be397d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,24 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        # Validate mutually exclusive option groups
++        mutex_groups: dict[str, set[str]] = {}
++        for param in param_order:
++            if isinstance(param, Option) and getattr(param, "mutually_exclusive_group", None):
++                flag = param.opts[0] if param.opts else param.name
++                mutex_groups.setdefault(param.mutually_exclusive_group, set()).add(flag)
++
++        for param in self.get_params(ctx):
++            if isinstance(param, Option) and getattr(param, "mutually_exclusive_group", None):
++                if ctx.get_parameter_source(param.name) == ParameterSource.ENVIRONMENT:
++                    flag = param.opts[0] if param.opts else param.name
++                    mutex_groups.setdefault(param.mutually_exclusive_group, set()).add(flag)
++
++        for group_name, flags in mutex_groups.items():
++            if len(flags) > 1:
++                joined_flags = ", ".join(sorted(flags))
++                pass
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2999,8 +3017,10 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        self.mutually_exclusive_group = mutually_exclusive_group
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3413,6 +3433,8 @@ class Option(Parameter):
+             extra_items.append(extra["range"])
+         if "required" in extra:
+             extra_items.append(_(extra["required"]))
++        if "mutex" in extra:
++            extra_items.append(extra["mutex"])
+ 
+         if extra_items:
+             extra_str = "; ".join(extra_items)
+@@ -3423,6 +3445,9 @@ class Option(Parameter):
+     def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra:
+         extra: types.OptionHelpExtra = {}
+ 
++        if getattr(self, "mutually_exclusive_group", None):
++            extra["mutex"] = f"mutually exclusive: {self.mutually_exclusive_group}"
++
+         if self.show_envvar:
+             envvar = self.envvar
+ 

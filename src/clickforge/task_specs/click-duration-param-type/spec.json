@@ -1,0 +1,26 @@
+{
+  "task_id": "click-duration-param-type",
+  "difficulty": "easy",
+  "category": "feature",
+  "subsystem": "Custom Parameter Type",
+  "tags": ["click", "types", "duration", "time"],
+  "feature_test_filename": "test_feature_click_duration_param_type.py",
+  "fail_to_pass": [
+    "tests/test_feature_click_duration_param_type.py::test_duration_compound_parsing",
+    "tests/test_feature_click_duration_param_type.py::test_duration_plain_number",
+    "tests/test_feature_click_duration_param_type.py::test_duration_min_max_bounds",
+    "tests/test_feature_click_duration_param_type.py::test_duration_as_timedelta",
+    "tests/test_feature_click_duration_param_type.py::test_duration_invalid_string",
+    "tests/test_feature_click_duration_param_type.py::test_duration_cli_integration"
+  ],
+  "pass_to_pass": [
+    "tests/test_types/test_ParamType.py",
+    "tests/test_types/test_Choice.py",
+    "tests/test_types/test_IntRange.py",
+    "tests/test_types/test_FloatRange.py",
+    "tests/test_types/test_convert_type.py",
+    "tests/test_basic.py",
+    "tests/test_commands.py",
+    "tests/test_options.py"
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  "tests/test_feature_click_option_groups_help.py::test_option_groups_separate_sections",
+  "tests/test_feature_click_option_groups_help.py::test_ungrouped_options_stay_in_options_section",
+  "tests/test_feature_click_option_groups_help.py::test_option_groups_order_preserved",
+  "tests/test_feature_click_option_groups_help.py::test_options_all_grouped",
+  "tests/test_feature_click_option_groups_help.py::test_option_group_decorator_parameter"
+]

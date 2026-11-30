@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_click_group_command_aliases.py::test_alias_invocation_matches_primary",
+  "tests/test_feature_click_group_command_aliases.py::test_multiple_aliases_for_single_command",
+  "tests/test_feature_click_group_command_aliases.py::test_alias_collision_with_existing_command",
+  "tests/test_feature_click_group_command_aliases.py::test_alias_collision_with_existing_alias",
+  "tests/test_feature_click_group_command_aliases.py::test_alias_self_reference_rejected",
+  "tests/test_feature_click_group_command_aliases.py::test_format_commands_renders_aliases"
+]

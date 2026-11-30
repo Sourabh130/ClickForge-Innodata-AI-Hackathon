@@ -1,0 +1,127 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..4ffb74d 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,8 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
++from .types import DURATION as DURATION
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..7ef9c74 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,12 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+-from datetime import datetime
++from datetime import datetime, timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -912,6 +913,95 @@ class FileInfoDict(ParamTypeInfoDict):
+     encoding: str | None
+ 
+ 
++class Duration(ParamType):
++    name = "duration"
++
++    _PATTERN = re.compile(
++        r"(?P<val>\d+(?:\.\d+)?)\s*(?P<unit>milliseconds?|ms|minutes?|mins?|m|seconds?|secs?|s|hours?|h|days?|d)",
++        re.IGNORECASE,
++    )
++    _UNIT_FACTORS = {
++        "d": 86400.0,
++        "day": 86400.0,
++        "days": 86400.0,
++        "h": 3600.0,
++        "hour": 3600.0,
++        "hours": 3600.0,
++        "m": 60.0,
++        "min": 60.0,
++        "mins": 60.0,
++        "minute": 60.0,
++        "minutes": 60.0,
++        "s": 1.0,
++        "sec": 1.0,
++        "secs": 1.0,
++        "second": 1.0,
++        "seconds": 1.0,
++        "ms": 0.001,
++        "millisecond": 0.001,
++        "milliseconds": 0.001,
++    }
++
++    def __init__(
++        self,
++        min_seconds: float | None = None,
++        max_seconds: float | None = None,
++        as_timedelta: bool = False,
++    ) -> None:
++        self.min_seconds = min_seconds
++        self.max_seconds = max_seconds
++        self.as_timedelta = as_timedelta
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        if isinstance(value, timedelta):
++            total_seconds = value.total_seconds()
++        elif isinstance(value, (int, float)):
++            total_seconds = float(value)
++        elif isinstance(value, str):
++            val_str = value.strip()
++            try:
++                total_seconds = float(val_str)
++            except ValueError:
++                matches = list(self._PATTERN.finditer(val_str))
++                if not matches:
++                    self.fail(f"'{value}' is not a valid duration.", param, ctx)
++
++                # Check for unparsed residual non-whitespace
++                reconstructed = "".join(m.group(0) for m in matches)
++                if len(re.sub(r"\s+", "", val_str)) != len(re.sub(r"\s+", "", reconstructed)):
++                    self.fail(f"'{value}' is not a valid duration.", param, ctx)
++
++                total_seconds = 0.0
++                for m in matches:
++                    v = float(m.group("val"))
++                    unit = m.group("unit").lower()
++                    total_seconds += v * self._UNIT_FACTORS[unit]
++        else:
++            self.fail(f"'{value}' is not a valid duration.", param, ctx)
++
++        if self.min_seconds is not None and total_seconds < self.min_seconds:
++            self.fail(
++                f"Duration {total_seconds}s is less than minimum {self.min_seconds}s.",
++                param,
++                ctx,
++            )
++        if self.max_seconds is not None and total_seconds > self.max_seconds:
++            self.fail(
++                f"Duration {total_seconds}s is greater than maximum {self.max_seconds}s.",
++                param,
++                ctx,
++            )
++
++        if self.as_timedelta:
++            return timedelta(seconds=total_seconds)
++        return total_seconds
++
++
++DURATION = Duration()
++
++
+ class File(ParamType[t.IO[t.Any]]):
+     """Declares a parameter to be a file for reading or writing.  The file
+     is automatically closed once the context tears down (after the command

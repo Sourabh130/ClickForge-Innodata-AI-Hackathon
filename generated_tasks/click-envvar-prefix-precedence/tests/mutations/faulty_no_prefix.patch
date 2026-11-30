@@ -1,0 +1,42 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7a19863 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -349,6 +349,7 @@ class Context:
+         info_name: str | None = None,
+         obj: t.Any | None = None,
+         auto_envvar_prefix: str | None = None,
++        envvar_prefix: str | None = None,
+         default_map: cabc.MutableMapping[str, t.Any] | None = None,
+         terminal_width: int | None = None,
+         max_content_width: int | None = None,
+@@ -383,6 +384,13 @@ class Context:
+         if obj is None and parent is not None:
+             obj = parent.obj
+ 
++        if envvar_prefix is None:
++            if command is not None and getattr(command, "envvar_prefix", None) is not None:
++                envvar_prefix = command.envvar_prefix
++            elif parent is not None and getattr(parent, "envvar_prefix", None) is not None:
++                envvar_prefix = parent.envvar_prefix
++        self.envvar_prefix = envvar_prefix.upper().replace("-", "_") if envvar_prefix else None
++
+         #: the user object stored.
+         self.obj = obj
+         self._meta = getattr(parent, "meta", {})
+@@ -1047,6 +1055,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        envvar_prefix: str | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1073,6 +1082,7 @@ class Command:
+         self.short_help = short_help
+         self.add_help_option = add_help_option
+         self._help_option = None
++        self.envvar_prefix = envvar_prefix
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated

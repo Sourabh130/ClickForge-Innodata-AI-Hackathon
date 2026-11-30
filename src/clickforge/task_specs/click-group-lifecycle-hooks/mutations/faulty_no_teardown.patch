@@ -1,0 +1,81 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..2253df6 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1749,6 +1749,8 @@ class Group(Command):
+ 
+         #: The registered subcommands by their exported names.
+         self.commands = commands
++        self._before_invoke_hooks: list[t.Callable[..., t.Any]] = []
++        self._after_invoke_hooks: list[t.Callable[..., t.Any]] = []
+ 
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+@@ -1810,6 +1812,16 @@ class Group(Command):
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
+ 
++    def before_invoke(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
++        """Registers a callback to execute before subcommands run."""
++        self._before_invoke_hooks.append(f)
++        return f
++
++    def after_invoke(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
++        """Registers a callback to execute after subcommands run (teardown safe)."""
++        self._after_invoke_hooks.append(f)
++        return f
++
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+ 
+@@ -2018,6 +2030,13 @@ class Group(Command):
+         return ctx.args
+ 
+     def invoke(self, ctx: Context) -> t.Any:
++        def _call_hook(hook: t.Callable[..., t.Any]) -> None:
++            sig = inspect.signature(hook)
++            if len(sig.parameters) > 0:
++                ctx.invoke(hook, ctx)
++            else:
++                ctx.invoke(hook)
++
+         def _process_result(value: t.Any) -> t.Any:
+             if self._result_callback is not None:
+                 value = ctx.invoke(self._result_callback, value, **ctx.params)
+@@ -2045,6 +2064,8 @@ class Group(Command):
+             # Make sure the context is entered so we do not clean up
+             # resources until the result processor has worked.
+             with ctx:
++                for hook in getattr(self, "_before_invoke_hooks", []):
++                    _call_hook(hook)
+                 cmd_name, cmd, args = self.resolve_command(ctx, args)
+                 assert cmd is not None
+                 ctx.invoked_subcommand = cmd_name
+@@ -2061,6 +2082,8 @@ class Group(Command):
+         with ctx:
+             ctx.invoked_subcommand = "*" if args else None
+             super().invoke(ctx)
++            for hook in getattr(self, "_before_invoke_hooks", []):
++                _call_hook(hook)
+ 
+             # Otherwise we make every single context and invoke them in a
+             # chain.  In that case the return value to the result processor
+@@ -2080,10 +2103,14 @@ class Group(Command):
+                 args, sub_ctx.args = sub_ctx.args, []
+ 
+             rv = []
+-            for sub_ctx in contexts:
+-                with sub_ctx:
+-                    rv.append(sub_ctx.command.invoke(sub_ctx))
+-            return _process_result(rv)
++            try:
++                for sub_ctx in contexts:
++                    with sub_ctx:
++                        rv.append(sub_ctx.command.invoke(sub_ctx))
++                return _process_result(rv)
++            finally:
++                for hook in getattr(self, "_after_invoke_hooks", []):
++                    _call_hook(hook)
+ 
+     def resolve_command(
+         self, ctx: Context, args: list[str]

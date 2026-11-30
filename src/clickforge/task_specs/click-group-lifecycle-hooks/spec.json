@@ -1,0 +1,22 @@
+{
+  "task_id": "click-group-lifecycle-hooks",
+  "difficulty": "hard",
+  "category": "feature",
+  "subsystem": "Execution Pipeline & Middleware",
+  "tags": ["click", "group", "lifecycle", "hooks", "middleware"],
+  "feature_test_filename": "test_feature_click_group_lifecycle_hooks.py",
+  "fail_to_pass": [
+    "tests/test_feature_click_group_lifecycle_hooks.py::test_before_invoke_runs_before_command",
+    "tests/test_feature_click_group_lifecycle_hooks.py::test_after_invoke_runs_after_command",
+    "tests/test_feature_click_group_lifecycle_hooks.py::test_multiple_hooks_execution_order",
+    "tests/test_feature_click_group_lifecycle_hooks.py::test_hooks_share_context_meta",
+    "tests/test_feature_click_group_lifecycle_hooks.py::test_after_invoke_teardown_safety",
+    "tests/test_feature_click_group_lifecycle_hooks.py::test_hooks_with_chained_group"
+  ],
+  "pass_to_pass": [
+    "tests/test_commands.py",
+    "tests/test_chain.py",
+    "tests/test_basic.py",
+    "tests/test_context.py"
+  ]
+}

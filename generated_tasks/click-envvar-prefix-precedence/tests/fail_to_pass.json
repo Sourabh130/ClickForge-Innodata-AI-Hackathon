@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_click_envvar_prefix_precedence.py::test_prefixed_envvar_resolved",
+  "tests/test_feature_click_envvar_prefix_precedence.py::test_cli_overrides_prefixed_envvar",
+  "tests/test_feature_click_envvar_prefix_precedence.py::test_explicit_envvar_overrides_prefixed",
+  "tests/test_feature_click_envvar_prefix_precedence.py::test_prefixed_envvar_overrides_default_map",
+  "tests/test_feature_click_envvar_prefix_precedence.py::test_prefixed_envvar_overrides_default",
+  "tests/test_feature_click_envvar_prefix_precedence.py::test_parameter_source_is_environment"
+]

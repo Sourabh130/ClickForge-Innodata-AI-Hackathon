@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clickforge"
+version = "0.1.0"
+description = "ClickForge — Automated Coding Task Factory for Harbor v0.25.x"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Innodata AI Hackathon Participant" }
+]
+dependencies = [
+    "click>=8.1.0",
+    "pydantic>=2.0.0",
+    "jinja2>=3.1.0",
+    "rich>=13.0.0",
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+clickforge = "clickforge.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

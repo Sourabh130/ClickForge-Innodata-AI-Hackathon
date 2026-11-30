@@ -1,0 +1,23 @@
+{
+  "task_id": "click-group-command-aliases",
+  "difficulty": "medium",
+  "category": "feature",
+  "subsystem": "Command Resolution & Help",
+  "tags": ["click", "group", "command", "aliases"],
+  "feature_test_filename": "test_feature_click_group_command_aliases.py",
+  "fail_to_pass": [
+    "tests/test_feature_click_group_command_aliases.py::test_alias_invocation_matches_primary",
+    "tests/test_feature_click_group_command_aliases.py::test_multiple_aliases_for_single_command",
+    "tests/test_feature_click_group_command_aliases.py::test_alias_collision_with_existing_command",
+    "tests/test_feature_click_group_command_aliases.py::test_alias_collision_with_existing_alias",
+    "tests/test_feature_click_group_command_aliases.py::test_alias_self_reference_rejected",
+    "tests/test_feature_click_group_command_aliases.py::test_format_commands_renders_aliases"
+  ],
+  "pass_to_pass": [
+    "tests/test_commands.py",
+    "tests/test_basic.py",
+    "tests/test_options.py",
+    "tests/test_arguments.py",
+    "tests/test_formatting.py"
+  ]
+}

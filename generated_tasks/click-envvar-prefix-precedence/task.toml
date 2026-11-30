@@ -1,0 +1,25 @@
+version = "1.0"
+
+[metadata]
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+repo_url = "https://github.com/pallets/click"
+repo_name = "pallets/click"
+license = "BSD-3-Clause"
+author_name = "ClickForge Automated Benchmark Factory"
+difficulty = "medium"
+category = "feature"
+subsystem = "Context & Config Precedence"
+tags = ["click", "context", "environment", "precedence"]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096

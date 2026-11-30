@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_single_option_passes",
+  "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_conflict_raises_usage_error",
+  "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_different_groups_independent",
+  "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_help_formatting",
+  "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_defaults_do_not_conflict",
+  "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_envvar_conflicts"
+]

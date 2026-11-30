@@ -1,0 +1,26 @@
+{
+  "task_id": "click-option-mutually-exclusive",
+  "difficulty": "easy",
+  "category": "feature",
+  "subsystem": "Option Parsing & Validation",
+  "tags": ["click", "options", "mutually-exclusive", "validation"],
+  "feature_test_filename": "test_feature_click_option_mutually_exclusive.py",
+  "fail_to_pass": [
+    "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_single_option_passes",
+    "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_conflict_raises_usage_error",
+    "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_different_groups_independent",
+    "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_help_formatting",
+    "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_defaults_do_not_conflict",
+    "tests/test_feature_click_option_mutually_exclusive.py::test_mutually_exclusive_envvar_conflicts"
+  ],
+  "pass_to_pass": [
+    "tests/test_basic.py",
+    "tests/test_commands.py",
+    "tests/test_arguments.py",
+    "tests/test_options.py",
+    "tests/test_formatting.py",
+    "tests/test_context.py",
+    "tests/test_parser.py",
+    "tests/test_types/test_ParamType.py"
+  ]
+}

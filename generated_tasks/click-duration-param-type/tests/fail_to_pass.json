@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_click_duration_param_type.py::test_duration_compound_parsing",
+  "tests/test_feature_click_duration_param_type.py::test_duration_plain_number",
+  "tests/test_feature_click_duration_param_type.py::test_duration_min_max_bounds",
+  "tests/test_feature_click_duration_param_type.py::test_duration_as_timedelta",
+  "tests/test_feature_click_duration_param_type.py::test_duration_invalid_string",
+  "tests/test_feature_click_duration_param_type.py::test_duration_cli_integration"
+]

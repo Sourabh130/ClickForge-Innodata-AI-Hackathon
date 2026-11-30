@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickForge — Harbor v0.25.x Benchmark Dashboard</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 32px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+            color: var(--primary);
+        }
+        .subtitle {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 14px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .metric-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-success { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .badge-easy { background-color: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+        .badge-medium { background-color: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .badge-hard { background-color: rgba(239, 68, 68, 0.2); color: #f87171; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+        th, td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            background-color: rgba(15, 23, 42, 0.5);
+        }
+        tr:hover td {
+            background-color: rgba(51, 65, 85, 0.3);
+        }
+        .code-block {
+            background-color: #0b1120;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            color: #38bdf8;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ClickForge — Benchmark Dashboard</h1>
+            <p class="subtitle">Automated Coding Task Factory for Harbor v0.25.x | Innodata AI Hackathon 2026</p>
+        </header>
+
+        <div class="metrics-grid">
+            <div class="card">
+                <div class="metric-title">Benchmark Tasks</div>
+                <div class="metric-value">6</div>
+                <span class="badge badge-success">6/6 Validated</span>
+            </div>
+            <div class="card">
+                <div class="metric-title">4-Gate Verification</div>
+                <div class="metric-value" style="color: #10b981;">100%</div>
+                <span class="badge badge-success">ALL 4 GATES PASSED (6/6)</span>
+            </div>
+            <div class="card">
+                <div class="metric-title">Mutation Kill Rate</div>
+                <div class="metric-value" style="color: var(--success);">100.0%</div>
+                <span class="badge badge-success">8/8 Mutants Killed</span>
+            </div>
+            <div class="card">
+                <div class="metric-title">Target Repo Baseline</div>
+                <div class="metric-value" style="font-size: 20px; font-family: monospace;">click 8.5.1</div>
+                <span class="badge badge-easy">SHA: cf19179e</span>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 32px;">
+            <h2 style="margin-top: 0; font-size: 18px;">Automated 4-Gate Benchmark Tasks</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Package ID</th>
+                        <th>Difficulty</th>
+                        <th>Subsystem</th>
+                        <th>Gate 1 (Base)</th>
+                        <th>Gate 2 (Nop)</th>
+                        <th>Gate 3 (Oracle)</th>
+                        <th>Gate 4 (Mutant)</th>
+                        <th>Verdict</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+            <tr>
+                <td><strong>click-option-mutually-exclusive</strong></td>
+                <td><span class="badge badge-easy">EASY</span></td>
+                <td>Option Mutually Exclusive</td>
+                <td><span class="badge badge-success">PASS</span></td>
+                <td><span class="badge badge-success">0.0 (PASS)</span></td>
+                <td><span class="badge badge-success">1.0 (PASS)</span></td>
+                <td><span class="badge badge-success">KILLED</span></td>
+                <td><span class="badge badge-success">VERIFIED</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>click-duration-param-type</strong></td>
+                <td><span class="badge badge-easy">EASY</span></td>
+                <td>Duration Param Type</td>
+                <td><span class="badge badge-success">PASS</span></td>
+                <td><span class="badge badge-success">0.0 (PASS)</span></td>
+                <td><span class="badge badge-success">1.0 (PASS)</span></td>
+                <td><span class="badge badge-success">KILLED</span></td>
+                <td><span class="badge badge-success">VERIFIED</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>click-group-command-aliases</strong></td>
+                <td><span class="badge badge-medium">MEDIUM</span></td>
+                <td>Group Command Aliases</td>
+                <td><span class="badge badge-success">PASS</span></td>
+                <td><span class="badge badge-success">0.0 (PASS)</span></td>
+                <td><span class="badge badge-success">1.0 (PASS)</span></td>
+                <td><span class="badge badge-success">KILLED</span></td>
+                <td><span class="badge badge-success">VERIFIED</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>click-envvar-prefix-precedence</strong></td>
+                <td><span class="badge badge-medium">MEDIUM</span></td>
+                <td>Envvar Prefix Precedence</td>
+                <td><span class="badge badge-success">PASS</span></td>
+                <td><span class="badge badge-success">0.0 (PASS)</span></td>
+                <td><span class="badge badge-success">1.0 (PASS)</span></td>
+                <td><span class="badge badge-success">KILLED</span></td>
+                <td><span class="badge badge-success">VERIFIED</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>click-option-groups-help</strong></td>
+                <td><span class="badge badge-medium">MEDIUM</span></td>
+                <td>Option Groups Help</td>
+                <td><span class="badge badge-success">PASS</span></td>
+                <td><span class="badge badge-success">0.0 (PASS)</span></td>
+                <td><span class="badge badge-success">1.0 (PASS)</span></td>
+                <td><span class="badge badge-success">KILLED</span></td>
+                <td><span class="badge badge-success">VERIFIED</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>click-group-lifecycle-hooks</strong></td>
+                <td><span class="badge badge-hard">HARD</span></td>
+                <td>Group Lifecycle Hooks</td>
+                <td><span class="badge badge-success">PASS</span></td>
+                <td><span class="badge badge-success">0.0 (PASS)</span></td>
+                <td><span class="badge badge-success">1.0 (PASS)</span></td>
+                <td><span class="badge badge-success">KILLED</span></td>
+                <td><span class="badge badge-success">VERIFIED</span></td>
+            </tr>
+            
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card" style="margin-bottom: 32px;">
+            <h2 style="margin-top: 0; font-size: 18px;">Harbor v0.25.x Container Execution</h2>
+            <p style="color: var(--text-muted); font-size: 14px;">
+                Execute Dockerized evaluation across all generated task packages using the Harbor v0.25.x runner:
+            </p>
+            <div class="code-block">
+# Run official Nop agent check (Verifies reward == 0.0)
+harbor run -p generated_tasks/click-option-mutually-exclusive -a nop -k 1 -o harbor_runs/nop_task1 -y
+
+# Run official Oracle agent check (Verifies reward == 1.0)
+harbor run -p generated_tasks/click-option-mutually-exclusive -a oracle -k 1 -o harbor_runs/oracle_task1 -y
+            </div>
+        </div>
+    </div>
+</body>
+</html>
