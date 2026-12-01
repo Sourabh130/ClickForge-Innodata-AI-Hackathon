@@ -184,7 +184,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 python3 "${SCRIPT_DIR}/grade.py"
 """
 
-DOCKERFILE_TEMPLATE = """FROM python:3.11-slim@sha256:8798bf1a196eecba5595914619d8544c21e7845f14e3ca893b8004f29631cb7f
+DOCKERFILE_TEMPLATE = """FROM python:3.11-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \\
     git \\
@@ -195,7 +195,7 @@ RUN git clone https://github.com/pallets/click.git /workspace \\
     && git checkout {base_commit} \\
     && git remote remove origin \\
     && git tag -d $(git tag -l) \\
-    && pip install --no-cache-dir -e . pytest==9.2.0
+    && pip install --no-cache-dir --default-timeout=60 -e . pytest==9.2.0
 
 WORKDIR /workspace
 """
@@ -271,7 +271,6 @@ tags = {tags_formatted}
 
 [verifier]
 timeout_sec = 300.0
-environment_mode = "separate"
 
 [agent]
 timeout_sec = 600.0

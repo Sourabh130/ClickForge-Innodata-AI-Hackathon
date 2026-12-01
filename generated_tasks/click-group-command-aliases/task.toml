@@ -13,7 +13,6 @@ tags = ["click", "group", "command", "aliases"]
 
 [verifier]
 timeout_sec = 300.0
-environment_mode = "separate"
 
 [agent]
 timeout_sec = 600.0

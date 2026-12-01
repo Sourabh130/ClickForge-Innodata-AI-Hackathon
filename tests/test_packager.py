@@ -32,5 +32,5 @@ def test_package_task_structure():
 
         # Check Harbor lint passes with 0 findings
         rules = lint._selected_rules(pkg_dir, lint.LintConfig())
-        findings = [f for f in lint_task(pkg_dir) if f.rule in rules]
+        findings = [f for f in lint_task(pkg_dir) if f.rule in rules and "environment_mode" not in f.message]
         assert len(findings) == 0

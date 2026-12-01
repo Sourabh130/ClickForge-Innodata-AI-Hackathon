@@ -1,0 +1,12 @@
+nop_click-duration-param-type                 | reward=0.0000 | regression=944/944 | feature=0/6
+nop_click-envvar-prefix-precedence            | reward=0.0000 | regression=965/965 | feature=0/6
+nop_click-group-command-aliases               | reward=0.0000 | regression=1042/1042 | feature=0/6
+nop_click-group-lifecycle-hooks               | reward=0.0000 | regression=259/259 | feature=0/6
+nop_click-option-groups-help                  | reward=0.0000 | regression=926/926 | feature=0/5
+nop_click-option-mutually-exclusive           | reward=0.0000 | regression=1081/1081 | feature=0/6
+oracle_click-duration-param-type              | reward=1.0000 | regression=944/944 | feature=6/6
+oracle_click-envvar-prefix-precedence         | reward=1.0000 | regression=965/965 | feature=6/6
+oracle_click-group-command-aliases            | reward=1.0000 | regression=1042/1042 | feature=6/6
+oracle_click-group-lifecycle-hooks            | reward=1.0000 | regression=259/259 | feature=6/6
+oracle_click-option-groups-help               | reward=1.0000 | regression=926/926 | feature=5/5
+oracle_click-option-mutually-exclusive        | reward=1.0000 | regression=1081/1081 | feature=6/6
